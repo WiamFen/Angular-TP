@@ -17,14 +17,27 @@ export class Products implements OnInit {
     this.getAllProducts()
   }
   getAllProducts(){
-    this.products=this.productService.getAllProducts();
+   this.productService.getAllProducts().subscribe({
+     next : resp => {
+       this.products=resp;
+     },
+     error : err => {
+       console.log(err);
+     }
+   });
   }
 
   handleDelete(product: any) {
     let v=confirm('êtes vous sûre de vouloir supprimer ce produit ?');
     if (v==true){
-      this.productService.deleteProduct(product);
-      this.getAllProducts()
+      this.productService.deleteProduct(product).subscribe({
+        next : value => {
+          this.getAllProducts();
+        },
+        error : err => {
+          console.log(err);
+        }
+      });
     }
   }
 }
